@@ -1,5 +1,16 @@
 # 一、VMwareProject
 整理的vSphere Management SDK，使之能够通过idea编译运行,SDK版本为5.1，可单个sample编译运行。
+
+## 用 JDK 8 离线编译 SDK 5.1 示例
+
+在 macOS 或 Linux 中，将 `JAVA_HOME` 设为 JDK 8 的安装目录并运行脚本。
+
+```sh
+JAVA_HOME=/path/to/jdk8 ./build-sdk-samples.sh
+```
+
+脚本使用仓库内的 JAR 编译 `ssoclient`、`vsphere-ws`、`sms` 和 `eam`，并在成功后打印 `build/sdk-samples.*` 输出目录。每个模块的 `.class` 文件都放在同名子目录中。SMS 示例使用 JDK 8 自带的 JAX-WS 实现。运行示例所需的 vSphere 环境和参数请参阅下文。
+
 # 二、注意事项
 本人只测试过vsphere-ws里面general、vm目录下部分代码，正常情况下，搭建好vsphere环境，配置好编译参数，都能够编译通过并正常运行。
 # 三、idea编译参数配置
